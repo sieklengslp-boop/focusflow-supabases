@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FocusFlow – Supabase</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="header">
+    <div class="container header-inner">
+      <div class="logo"><span class="logo-dot"></span><span>FocusFlow</span></div>
+      <div class="header-actions">
+        <button id="signOutBtn" class="btn btn-secondary btn-sm hidden">Sign Out</button>
+        <button id="openProfileBtn" class="profile-btn hidden">
+          <img id="headerAvatar" src="" alt="" class="avatar-sm hidden" />
+          <span id="headerAvatarFallback" class="avatar-sm fallback">U</span>
+          <span id="headerUserName">My Profile</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container main-content">
+    <section id="authCard" class="card">
+      <h2>Sign In to FocusFlow</h2>
+      <p style="color:#64748b;margin:0.4rem 0 1rem;">Use your email and password or request a magic link.</p>
+      <form id="authForm" class="form-grid">
+        <div class="form-group">
+          <label for="authEmail">Email</label>
+          <input type="email" id="authEmail" required />
+        </div>
+        <div class="form-group">
+          <label for="authPassword">Password (optional for magic link)</label>
+          <input type="password" id="authPassword" />
+        </div>
+        <div class="form-actions" style="grid-column:1/-1;">
+          <button type="button" id="magicLinkBtn" class="btn btn-secondary">Send Magic Link</button>
+          <button type="submit" class="btn btn-primary">Sign In / Sign Up</button>
+        </div>
+      </form>
+    </section>
+
+    <div id="appContent" class="hidden">
+      <!-- Copy the Progress Dashboard, My Mission, My Notes, and Profile Modal sections from Version 1 -->
+    </div>
+  </main>
+
+  <div id="toastContainer" class="toast-container"></div>
+  <script type="module" src="app.js"></script>
+</body>
+</html>
