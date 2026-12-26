@@ -1,5 +1,4 @@
 import { createBrowserClient } from "@supabase/ssr";
-import type { Database } from "./types";
 
 export function isSupabaseConfigured(): boolean {
   return Boolean(
@@ -18,5 +17,5 @@ export function createClient() {
     );
   }
 
-  return createBrowserClient<Database>(url, key);
+  return createBrowserClient(url, key);
 }

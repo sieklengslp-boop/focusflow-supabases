@@ -34,7 +34,7 @@ export async function fetchTasks(): Promise<{ tasks: Task[]; isGuest: boolean }>
     .order("created_at", { ascending: false });
 
   if (error) throw error;
-  return { tasks: data ?? [], isGuest: false };
+  return { tasks: (data ?? []) as Task[], isGuest: false };
 }
 
 export async function createTask(
@@ -67,7 +67,7 @@ export async function createTask(
     .single();
 
   if (error) throw error;
-  return data;
+  return data as Task;
 }
 
 export async function updateTask(
@@ -92,7 +92,7 @@ export async function updateTask(
     .single();
 
   if (error) throw error;
-  return data;
+  return data as Task;
 }
 
 export async function deleteTask(id: string): Promise<void> {
@@ -121,7 +121,7 @@ export async function fetchFocusSessions(): Promise<{
     .order("completed_at", { ascending: false });
 
   if (error) throw error;
-  return { sessions: data ?? [], isGuest: false };
+  return { sessions: (data ?? []) as FocusSession[], isGuest: false };
 }
 
 export async function logFocusSession(params: {
@@ -156,5 +156,5 @@ export async function logFocusSession(params: {
     .single();
 
   if (error) throw error;
-  return data;
+  return data as FocusSession;
 }
